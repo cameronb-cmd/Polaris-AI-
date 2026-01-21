@@ -1,0 +1,310 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.4">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1">&lt;title&gt;Polaris + Nano Banana AI&lt;/title&gt;</p>
+<p class="p1">&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1">&lt;style&gt;</p>
+<p class="p1">body{margin:0;font-family:Arial;background:#f7f7f8;height:100vh;display:flex;}</p>
+<p class="p1">#sidebar{width:260px;background:white;border-right:1px solid #ddd;display:flex;flex-direction:column;}</p>
+<p class="p1">#sidebar h2{padding:15px;margin:0;border-bottom:1px solid #ddd;}</p>
+<p class="p1">.sidebtn{padding:12px 15px;cursor:pointer;border-bottom:1px solid #eee;}</p>
+<p class="p1">.sidebtn:hover{background:#f1f1f1;}</p>
+<p class="p1">#gallery,#videogallery{padding:10px;display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}</p>
+<p class="p2"><br></p>
+<p class="p1">#main{flex:1;display:flex;flex-direction:column;}</p>
+<p class="p1">#topbar{padding:10px;border-bottom:1px solid #ddd;background:white;display:flex;gap:10px;}</p>
+<p class="p1">.mode{padding:6px 14px;border-radius:20px;border:1px solid #ccc;cursor:pointer;}</p>
+<p class="p1">.active{background:black;color:white;}</p>
+<p class="p2"><br></p>
+<p class="p1">#chat{flex:1;overflow-y:auto;padding:20px;}</p>
+<p class="p1">.msg{max-width:70%;margin:12px 0;padding:12px 15px;border-radius:12px;}</p>
+<p class="p1">.user{background:#dbeafe;margin-left:auto;}</p>
+<p class="p1">.ai{background:white;border:1px solid #ddd;}</p>
+<p class="p2"><br></p>
+<p class="p1">#thinking{width:120px;height:32px;border-radius:20px;border:1px solid #ddd;background:white;display:flex;align-items:center;justify-content:center;margin:10px 0;}</p>
+<p class="p1">.dot{width:6px;height:6px;background:#555;border-radius:50%;margin:0 3px;animation:blink 1.4s infinite;}</p>
+<p class="p1">@keyframes blink{0%{opacity:.2}50%{opacity:1}100%{opacity:.2}}</p>
+<p class="p2"><br></p>
+<p class="p1">#inputbar{display:flex;padding:12px;border-top:1px solid #ddd;background:white;}</p>
+<p class="p1">input{flex:1;padding:12px;border-radius:25px;border:1px solid #ccc;}</p>
+<p class="p1">button{margin-left:8px;padding:12px 16px;border:none;border-radius:25px;background:black;color:white;cursor:pointer;}</p>
+<p class="p2"><br></p>
+<p class="p1">video,img{max-width:100%;border-radius:12px;}</p>
+<p class="p2"><br></p>
+<p class="p1">#editor{padding:10px;background:#fff;border-top:1px solid #ddd;display:flex;flex-direction:column;gap:5px;}</p>
+<p class="p1">canvas{max-width:100%;border-radius:12px;}</p>
+<p class="p1">&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div id="sidebar"&gt;</p>
+<p class="p1">&lt;h2&gt;Polaris&lt;/h2&gt;</p>
+<p class="p1">&lt;div class="sidebtn" onclick="newChat()"&gt;➕ New Chat&lt;/div&gt;</p>
+<p class="p1">&lt;div class="sidebtn" onclick="imageGen()"&gt;🖼 Generate Image&lt;/div&gt;</p>
+<p class="p1">&lt;div class="sidebtn" onclick="videoGen()"&gt;🎬 Generate Video&lt;/div&gt;</p>
+<p class="p1">&lt;div class="sidebtn" onclick="remixVideo()"&gt;🔁 Remix Video&lt;/div&gt;</p>
+<p class="p1">&lt;div class="sidebtn" onclick="downloadVideo()"&gt;⬇ Download Video&lt;/div&gt;</p>
+<p class="p1">&lt;div class="sidebtn" onclick="toggleVideoGallery()"&gt;📂 Video Gallery&lt;/div&gt;</p>
+<p class="p1">&lt;div class="sidebtn" onclick="toggleImageGallery()"&gt;📂 Image Gallery&lt;/div&gt;</p>
+<p class="p1">&lt;div id="gallery"&gt;&lt;/div&gt;</p>
+<p class="p1">&lt;div id="videogallery" style="display:none"&gt;&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div id="main"&gt;</p>
+<p class="p1">&lt;div id="topbar"&gt;</p>
+<p class="p1">&lt;div class="mode active" id="polarisBtn" onclick="setMode('polaris')"&gt;Polaris&lt;/div&gt;</p>
+<p class="p1">&lt;div class="mode" id="nanoBtn" onclick="setMode('nano')"&gt;Nano Banana&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div id="chat"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div id="editor" hidden&gt;</p>
+<p class="p1">&lt;h4&gt;Editor (Image / Video Preview)&lt;/h4&gt;</p>
+<p class="p1">Brightness &lt;input type="range" min="0" max="200" value="100" oninput="applyEdit()"&gt;</p>
+<p class="p1">Contrast &lt;input type="range" min="0" max="200" value="100" oninput="applyEdit()"&gt;</p>
+<p class="p1">Saturation &lt;input type="range" min="0" max="200" value="100" oninput="applyEdit()"&gt;</p>
+<p class="p1">&lt;br&gt;</p>
+<p class="p1">&lt;canvas id="canvas"&gt;&lt;/canvas&gt;</p>
+<p class="p1">&lt;video id="editVideo" controls style="display:none;margin-top:10px;"&gt;&lt;/video&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div id="inputbar"&gt;</p>
+<p class="p1">&lt;input id="input" placeholder="Message..." onkeydown="if(event.key==='Enter') send()"&gt;</p>
+<p class="p1">&lt;button onclick="send()"&gt;Send&lt;/button&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;script&gt;</p>
+<p class="p1">let mode="polaris";</p>
+<p class="p1">let chats=[{name:"Chat 1",messages:[]}];</p>
+<p class="p1">let active=0;</p>
+<p class="p1">let images=[], videos=[];</p>
+<p class="p1">let lastPrompt="";</p>
+<p class="p1">let currentImage=null;</p>
+<p class="p1">let currentVideo=null;</p>
+<p class="p2"><br></p>
+<p class="p1">const chat=document.getElementById("chat");</p>
+<p class="p1">const gallery=document.getElementById("gallery");</p>
+<p class="p1">const videogallery=document.getElementById("videogallery");</p>
+<p class="p2"><br></p>
+<p class="p1">// ===== MODE SWITCH =====</p>
+<p class="p1">function setMode(m){</p>
+<p class="p1">mode=m;</p>
+<p class="p1">polarisBtn.classList.remove("active");</p>
+<p class="p1">nanoBtn.classList.remove("active");</p>
+<p class="p1">document.getElementById(m+"Btn").classList.add("active");</p>
+<p class="p1">addAI("Mode switched.");</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">// ===== CHAT =====</p>
+<p class="p1">function addMsg(role,text){</p>
+<p class="p1">let d=document.createElement("div");</p>
+<p class="p1">d.className="msg "+role;</p>
+<p class="p1">d.innerText=text;</p>
+<p class="p1">chat.appendChild(d);</p>
+<p class="p1">chat.scrollTop=chat.scrollHeight;</p>
+<p class="p1">if(active&gt;=0) chats[active].messages.push({role,text});</p>
+<p class="p1">}</p>
+<p class="p1">function addUser(t){addMsg("user",t);}</p>
+<p class="p1">function addAI(t){addMsg("ai",t);}</p>
+<p class="p1">function thinking(){</p>
+<p class="p1">let d=document.createElement("div");</p>
+<p class="p1">d.id="thinking";</p>
+<p class="p1">d.innerHTML='&lt;div class="dot"&gt;&lt;/div&gt;&lt;div class="dot"&gt;&lt;/div&gt;&lt;div class="dot"&gt;&lt;/div&gt;';</p>
+<p class="p1">chat.appendChild(d);</p>
+<p class="p1">}</p>
+<p class="p1">function stopThinking(){</p>
+<p class="p1">let t=document.getElementById("thinking");</p>
+<p class="p1">if(t) t.remove();</p>
+<p class="p1">}</p>
+<p class="p1">async function send(){</p>
+<p class="p1">let t=input.value.trim();</p>
+<p class="p1">if(!t)return;</p>
+<p class="p1">addUser(t);</p>
+<p class="p1">input.value="";</p>
+<p class="p1">thinking();</p>
+<p class="p2"><br></p>
+<p class="p1">try{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let res = await fetch("http://localhost:3000/ai",{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>method:"POST",</p>
+<p class="p1"><span class="Apple-converted-space">    </span>headers:{"Content-Type":"application/json"},</p>
+<p class="p1"><span class="Apple-converted-space">    </span>body: JSON.stringify({prompt:t,type:"text"})</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let data = await res.json();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>stopThinking();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>addAI(data.result);</p>
+<p class="p1">}catch(e){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>stopThinking();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>addAI("Error: "+e.message);</p>
+<p class="p1">}</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">// ===== CHAT MANAGEMENT =====</p>
+<p class="p1">function newChat(){</p>
+<p class="p1">chats.push({name:"Chat "+(chats.length+1),messages:[]});</p>
+<p class="p1">active=chats.length-1;</p>
+<p class="p1">chat.innerHTML="";</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">// ===== IMAGE GEN =====</p>
+<p class="p1">async function imageGen(){</p>
+<p class="p1">if(mode!=="nano"){addAI("Image generation only works in Nano Banana mode."); return;}</p>
+<p class="p1">let p=prompt("Describe the image:");</p>
+<p class="p1">if(!p)return;</p>
+<p class="p1">lastPrompt=p;</p>
+<p class="p1">addAI("Generating image...");</p>
+<p class="p2"><br></p>
+<p class="p1">try{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const res = await fetch("http://localhost:3000/ai",{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>method:"POST",</p>
+<p class="p1"><span class="Apple-converted-space">    </span>headers:{"Content-Type":"application/json"},</p>
+<p class="p1"><span class="Apple-converted-space">    </span>body: JSON.stringify({prompt:p,type:"image"})</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const data = await res.json();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>images.push(data.result);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let img=new Image();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>img.src=data.result;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>img.style.borderRadius="12px";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>img.style.margin="10px 0";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>chat.appendChild(img);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>currentImage=img;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>renderGallery();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>openEditor(img);</p>
+<p class="p1">}catch(e){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>addAI("Image generation failed: "+e.message);</p>
+<p class="p1">}</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">// ===== VIDEO GEN =====</p>
+<p class="p1">async function videoGen(){</p>
+<p class="p1">if(mode!=="nano"){addAI("Video generation only works in Nano Banana mode."); return;}</p>
+<p class="p1">let prompt = prompt("Describe the video:");</p>
+<p class="p1">if(!prompt)return;</p>
+<p class="p1">lastPrompt=prompt;</p>
+<p class="p1">addAI("Generating video...");</p>
+<p class="p2"><br></p>
+<p class="p1">try{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const res = await fetch("http://localhost:3000/video",{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>method:"POST",</p>
+<p class="p1"><span class="Apple-converted-space">    </span>headers:{"Content-Type":"application/json"},</p>
+<p class="p1"><span class="Apple-converted-space">    </span>body: JSON.stringify({prompt})</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const data = await res.json();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>videos.push(data.result);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let v=document.createElement("video");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>v.src=data.result;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>v.controls=true;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>v.style.margin="10px 0";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>chat.appendChild(v);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>currentVideo=v;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>renderVideoGallery();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>openEditorVideo(v);</p>
+<p class="p1">}catch(e){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>addAI("Video generation failed: "+e.message);</p>
+<p class="p1">}</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">// ===== REMIX VIDEO =====</p>
+<p class="p1">function remixVideo(){</p>
+<p class="p1">if(!currentVideo){addAI("No video to remix."); return;}</p>
+<p class="p1">addAI("Remixing video...");</p>
+<p class="p1">setTimeout(()=&gt;{</p>
+<p class="p1">let url=currentVideo.src+"?remix="+Math.floor(Math.random()*1000);</p>
+<p class="p1">videos.push(url);</p>
+<p class="p1">let v=document.createElement("video");</p>
+<p class="p1">v.src=url;</p>
+<p class="p1">v.controls=true;</p>
+<p class="p1">v.style.margin="10px 0";</p>
+<p class="p1">chat.appendChild(v);</p>
+<p class="p1">currentVideo=v;</p>
+<p class="p1">renderVideoGallery();</p>
+<p class="p1">openEditorVideo(v);</p>
+<p class="p1">},1000);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">// ===== EDITOR =====</p>
+<p class="p1">function openEditor(img){</p>
+<p class="p1">editor.hidden=false;</p>
+<p class="p1">editVideo.style.display="none";</p>
+<p class="p1">canvas.style.display="block";</p>
+<p class="p1">canvas.width=img.width;</p>
+<p class="p1">canvas.height=img.height;</p>
+<p class="p1">let ctx=canvas.getContext("2d");</p>
+<p class="p1">ctx.drawImage(img,0,0);</p>
+<p class="p1">}</p>
+<p class="p1">function openEditorVideo(v){</p>
+<p class="p1">editor.hidden=false;</p>
+<p class="p1">canvas.style.display="none";</p>
+<p class="p1">editVideo.style.display="block";</p>
+<p class="p1">editVideo.src=v.src;</p>
+<p class="p1">}</p>
+<p class="p1">function applyEdit(){</p>
+<p class="p1">if(currentImage){</p>
+<p class="p1">let b=document.querySelectorAll("#editor input")[0].value;</p>
+<p class="p1">let c=document.querySelectorAll("#editor input")[1].value;</p>
+<p class="p1">let s=document.querySelectorAll("#editor input")[2].value;</p>
+<p class="p1">canvas.style.filter=`brightness(${b}%) contrast(${c}%) saturate(${s}%)`;</p>
+<p class="p1">}</p>
+<p class="p1">if(currentVideo){</p>
+<p class="p1">let b=document.querySelectorAll("#editor input")[0].value;</p>
+<p class="p1">let c=document.querySelectorAll("#editor input")[1].value;</p>
+<p class="p1">let s=document.querySelectorAll("#editor input")[2].value;</p>
+<p class="p1">editVideo.style.filter=`brightness(${b}%) contrast(${c}%) saturate(${s}%)`;</p>
+<p class="p1">}</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">// ===== DOWNLOAD VIDEO =====</p>
+<p class="p1">function downloadVideo(){</p>
+<p class="p1">if(!currentVideo){addAI("No video selected."); return;}</p>
+<p class="p1">let a=document.createElement("a");</p>
+<p class="p1">a.href=currentVideo.src;</p>
+<p class="p1">a.download="nano_video.mp4";</p>
+<p class="p1">a.click();</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">// ===== GALLERIES =====</p>
+<p class="p1">function renderGallery(){</p>
+<p class="p1">gallery.innerHTML="";</p>
+<p class="p1">images.forEach(i=&gt;{</p>
+<p class="p1">let img=document.createElement("img");</p>
+<p class="p1">img.src=i;</p>
+<p class="p1">img.style.width="100%";</p>
+<p class="p1">img.style.borderRadius="8px";</p>
+<p class="p1">img.onclick=()=&gt;openEditor(img);</p>
+<p class="p1">gallery.appendChild(img);</p>
+<p class="p1">});</p>
+<p class="p1">}</p>
+<p class="p1">function renderVideoGallery(){</p>
+<p class="p1">videogallery.innerHTML="";</p>
+<p class="p1">videos.forEach(url=&gt;{</p>
+<p class="p1">let v=document.createElement("video");</p>
+<p class="p1">v.src=url;</p>
+<p class="p1">v.controls=true;</p>
+<p class="p1">v.style.width="100%";</p>
+<p class="p1">v.style.borderRadius="8px";</p>
+<p class="p1">v.onclick=()=&gt;openEditorVideo(v);</p>
+<p class="p1">videogallery.appendChild(v);</p>
+<p class="p1">});</p>
+<p class="p1">}</p>
+<p class="p1">function toggleVideoGallery(){videogallery.style.display=videogallery.style.display==="none"?"grid":"none";}</p>
+<p class="p1">function toggleImageGallery(){gallery.style.display=gallery.style.display==="none"?"grid":"none";}</p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
